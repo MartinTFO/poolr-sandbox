@@ -17,7 +17,7 @@ def places(ligne):
 def afficher(lignes):
     for ligne in lignes:
         reste = places(ligne)
-        etat = "complet" if reste == 0 else f"{reste} place{'' if reste == 1 else 's'}"
+        etat = "complet" if reste <= 0 else f"{reste} place{'' if reste == 1 else 's'}"
         print(f'{ligne["date"]} | {ligne["atelier"]} | {etat}')
 
 
