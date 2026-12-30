@@ -25,3 +25,9 @@ class TestAteliers(unittest.TestCase):
         self.assertIn("2027-03-12 | Réparation vélo | 1 place", lignes)
         self.assertIn("2027-03-12 | Céramique | 3 places", lignes)
         self.assertIn("2027-03-08 | Couture | complet", lignes)
+
+    def test_surreservation_affiche_complet(self):
+        sortie = StringIO()
+        with redirect_stdout(sortie):
+            afficher([{"date": "2027-03-02", "atelier": "Peinture", "capacite": "8", "inscrits": "10"}])
+        self.assertEqual(sortie.getvalue(), "2027-03-02 | Peinture | complet\n")
