@@ -17,8 +17,11 @@ class TestAteliers(unittest.TestCase):
     def test_disponibilites(self):
         self.assertEqual(places({"capacite": "10", "inscrits": "7"}), 3)
 
-    def test_complet(self):
+    def test_libelles_des_places(self):
         sortie = StringIO()
         with redirect_stdout(sortie):
             afficher(self.lignes)
-        self.assertIn("Couture | complet", sortie.getvalue())
+        lignes = sortie.getvalue().splitlines()
+        self.assertIn("2027-03-12 | Réparation vélo | 1 place", lignes)
+        self.assertIn("2027-03-12 | Céramique | 3 places", lignes)
+        self.assertIn("2027-03-08 | Couture | complet", lignes)
